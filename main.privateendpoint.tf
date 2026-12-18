@@ -7,7 +7,9 @@ resource "azurerm_private_endpoint" "this_managed_dns_zone_groups" {
   resource_group_name           = each.value.resource_group_name != null ? each.value.resource_group_name : var.resource_group_name
   subnet_id                     = each.value.subnet_resource_id
   custom_network_interface_name = each.value.network_interface_name
-  tags                          = each.value.tags
+  tags = merge(each.value.tags, {
+    yor_trace = "ce361e4c-cf7d-4a9f-a502-a4c048db5b9d"
+  })
 
   private_service_connection {
     is_manual_connection           = false
@@ -44,7 +46,9 @@ resource "azurerm_private_endpoint" "this_unmanaged_dns_zone_groups" {
   resource_group_name           = each.value.resource_group_name != null ? each.value.resource_group_name : var.resource_group_name
   subnet_id                     = each.value.subnet_resource_id
   custom_network_interface_name = each.value.network_interface_name
-  tags                          = each.value.tags
+  tags = merge(each.value.tags, {
+    yor_trace = "2a334fbd-f051-4575-aa7b-5a0a6aadeedc"
+  })
 
   private_service_connection {
     is_manual_connection           = false
