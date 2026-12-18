@@ -27,7 +27,9 @@ module "naming" {
 resource "azurerm_resource_group" "this" {
   location = module.regions.regions[random_integer.region_index.result].name
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "b627e8b6-af9c-485a-b865-6798bca624ec"
+  })
 }
 
 data "azurerm_client_config" "current" {}

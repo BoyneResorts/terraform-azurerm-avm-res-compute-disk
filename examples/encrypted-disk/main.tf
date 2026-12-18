@@ -26,6 +26,9 @@ module "naming" {
 resource "azurerm_resource_group" "this" {
   location = module.regions.regions[random_integer.region_index.result].name
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "c429867f-ef74-4a6c-a9ce-9be5daf1c3f9"
+  }
 }
 
 # This is the module call

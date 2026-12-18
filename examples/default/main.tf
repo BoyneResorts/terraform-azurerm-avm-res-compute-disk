@@ -26,7 +26,9 @@ module "naming" {
 resource "azurerm_resource_group" "this" {
   location = module.regions.regions[random_integer.region_index.result].name
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "1d3467f1-b42e-42c4-8ce7-e4477abdd6d4"
+  })
 }
 
 # A vnet is required for the private endpoint.
@@ -35,7 +37,9 @@ resource "azurerm_virtual_network" "this" {
   name                = module.naming.virtual_network.name_unique
   resource_group_name = azurerm_resource_group.this.name
   address_space       = ["192.168.0.0/24"]
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "dc09e054-0ef5-4833-b8f7-542706435647"
+  })
 }
 
 resource "azurerm_subnet" "this" {
@@ -48,14 +52,18 @@ resource "azurerm_subnet" "this" {
 resource "azurerm_private_dns_zone" "this" {
   name                = "privatelink.blob.core.windows.net"
   resource_group_name = azurerm_resource_group.this.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "f5655bf7-961e-4031-9c4f-97e82bbcc290"
+  })
 }
 
 resource "azurerm_disk_access" "this" {
   location            = azurerm_resource_group.this.location
   name                = replace(azurerm_resource_group.this.name, "rg", "da") # Naming module does not support disk access
   resource_group_name = azurerm_resource_group.this.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "bf7f4710-ea6d-43f4-b175-1a1b83e3c725"
+  })
 }
 
 # This is the module call
